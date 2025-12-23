@@ -3,113 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Round Clock</title>
-<style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(
-    to bottom,
-    #2f8de4 0%,
-    #2f8de4 50%,
-    #0b1117 50%,
-    #0b1117 100%
-  );
-  font-family: "Segoe UI", sans-serif;
-}
-
-/* CLOCK */
-.clock{
-  width:280px;
-  height:280px;
-  border-radius:50%;
-  background:
-    radial-gradient(circle at 30% 30%, #1b2229, #0a0f14 70%);
-  border:17px solid #1c2229;
-  position:relative;
-}
-
-/* CENTER DOT */
-.center{
-  width:10px;
-  height:10px;
-  background:#fff;
-  border-radius:50%;
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  z-index:10;
-}
-
-/* HANDS */
-.hand{
-  position:absolute;
-  left:50%;
-  bottom:50%;
-  transform-origin:bottom;
-  transform:translateX(-50%);
-  border-radius:20px;
-}
-
-.hour{
-  width:7px;
-  height:72px;
-  background:#ffffff;
-}
-
-.minute{
-  width:5px;
-  height:102px;
-  background:#ffffff;
-}
-
-.second{
-  width:3px;
-  height:118px;
-  background:#4aa3ff;
-}
-
-/* NUMBERS */
-.num{
-  position:absolute;
-  color:#ffffff;
-  font-size:35px;
-  font-weight:500;
-}
-
-.n12{top:18px;left:50%;transform:translateX(-50%);}
-.n3{right:20px;top:50%;transform:translateY(-50%);}
-.n6{bottom:18px;left:50%;transform:translateX(-50%);}
-.n9{left:20px;top:50%;transform:translateY(-50%);}
-
-/* MARKS */
-.mark{
-  position:absolute;
-  width:5px;
-  height:16px;
-  background:#ffffff;
-  top:86%;
-  left:50%;
-  transform-origin:center -87px;
-}
-
-.m1{transform:rotate(30deg);}
-.m2{transform:rotate(60deg);}
-.m4{transform:rotate(120deg);}
-.m5{transform:rotate(150deg);}
-.m7{transform:rotate(210deg);}
-.m8{transform:rotate(240deg);}
-.m10{transform:rotate(300deg);}
-.m11{transform:rotate(330deg);}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
@@ -134,31 +28,6 @@ body{
   <div class="mark m10"></div>
   <div class="mark m11"></div>
 </div>
-
-<script>
-const hour = document.getElementById("hour");
-const minute = document.getElementById("minute");
-const second = document.getElementById("second");
-
-function runClock(){
-  const now = new Date();
-  const s = now.getSeconds();
-  const m = now.getMinutes();
-  const h = now.getHours();
-
-  second.style.transform =
-    `translateX(-50%) rotate(${s*6}deg)`;
-
-  minute.style.transform =
-    `translateX(-50%) rotate(${m*6 + s*0.1}deg)`;
-
-  hour.style.transform =
-    `translateX(-50%) rotate(${(h%12)*30 + m*0.5}deg)`;
-}
-
-setInterval(runClock,1000);
-runClock();
-</script>
-
+<script src="./main.js"></script>
 </body>
 </html>
